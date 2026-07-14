@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🎓 Certificate</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to right, #f9f6f2, #e8e3d9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    .certificate {
+      background: white;
+      padding: 50px 40px;
+      border: 12px solid #c9b037;
+      text-align: center;
+      max-width: 750px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      color: #2c3e50;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #8e44ad;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      color: #34495e;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    hr {
+      height: 2px;
+      background-color: #c9b037;
+      border: none;
+      width: 80%;
+      margin: 20px auto;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    .btn:hover {
+      background-color: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <div class="certificate">
+    <h1>Certificate of Completion</h1>
+    <hr>
+    <p>This is to proudly certify that</p>
+    <h2 id="cert-name">Player</h2>
+    <p>has successfully completed the</p>
+    <h3>Proverb Quiz Challenge</h3>
+    <p>with a final score of</p>
+    <h2 id="cert-score">0</h2>
+    <hr>
+    <button class="btn" onclick="window.print()">🖨️ Print Certificate</button>
+    <button class="btn" onclick="goBackToResult()">⬅️ Back to Game</button>
+  </div>
+
+  <script>
+    const name = localStorage.getItem("lastPlayerName") || "Player";
+    const score = localStorage.getItem("lastPlayerScore") || "0";
+    document.getElementById("cert-name").textContent = name;
+    document.getElementById("cert-score").textContent = score;
+
+    function goBackToResult() {
+      localStorage.setItem("returnToResult", "true");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

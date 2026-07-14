@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🧠 Proverb Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-light">
+
+<div id="quiz-container">
+  <h1>Proverb Quiz 🧩  </h1>
+  <div id="flash-overlay"></div>
+
+  <!-- Setup -->
+  <div id="setup-section">
+    <label for="playerNameInput">👤 Your Name:</label>
+    <input id="playerNameInput" type="text" placeholder="Enter your name..." />
+
+    <label for="avatarSelect">🧑‍🎨 Choose Your Avatar:</label>
+    <select id="avatarSelect">
+      <option value="🐱">🐱 Cat</option>
+      <option value="🐶">🐶 Dog</option>
+      <option value="🦁">🦁 Lion</option>
+      <option value="🐵">🐵 Monkey</option>
+    </select>
+
+    <label for="userMode">🎯 Choose Mode:</label>
+    <select id="userMode">
+      <option value="standard">Standard</option>
+      <option value="kids">Kids</option>
+      <option value="elderly">Elderly</option>
+    </select>
+
+    <label for="theme">🎨 Choose Theme:</label>
+    <select id="theme">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="blue">Blue</option>
+    </select>
+
+    <button id="start-btn">🏋️ Start Quiz</button>
+    <button onclick="showUserGuide()">📖 User Guide</button>
+    <button onclick="showAboutUs()">ℹ️ About Us</button>
+  </div>
+
+  <!-- Game -->
+  <div id="game-section" style="display:none;">
+    <div id="score-display">Score: 0</div>
+    <div id="timer">⏰ Time: 15s</div>
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+    <img id="cat-gif" src="cat.gif" alt="Cat" style="width: 100px; display:block; margin: 10px auto;" />
+    <div id="question-image"></div>
+    <ul id="options"></ul>
+    <button id="superpower-btn">🧙‍♂️ Use Superpower</button>
+  </div>
+
+  <!-- Praise Bubble -->
+  <div id="feedback-bubble" style="display:none;">
+    <div id="bubble-text"></div>
+  </div>
+
+  <!-- Result -->
+  <div id="result" style="display:none;">
+    <h2>🎉 You've completed the quiz!</h2>
+    <p id="result-name"></p>
+    <p id="result-score"></p>
+    <p id="result-avatar"></p>
+    <button onclick="showCertificate()">🎓 View Certificate</button>
+    <button onclick="showLeaderboard()">📊 View Leaderboard</button>
+    <button onclick="restartQuiz()">🔁 Play Again</button>
+    <button onclick="goHome()">🔄 New Player</button>
+  </div>
+
+  <!-- Leaderboard -->
+  <div id="leaderboard" style="display:none;">
+    <h2>🏆 Top 5 Scores</h2>
+    <table id="leaderboard-table"></table>
+    <button onclick="clearLeaderboard()">🗑️ Clear</button>
+    <button onclick="showResult()">⬅️ Back to Result</button>
+  </div>
+
+  <!-- Guide -->
+  <div id="guide" style="display:none;">
+    <h2>📖 User Guide</h2>
+    <p>1. Enter your name and choose avatar.</p>
+    <p>2. Choose mode and theme.</p>
+    <p>3. Answer before time ends.</p>
+    <p>4. Use Superpower once to remove 2 wrong answers.</p>
+    <p>5. View your certificate and leaderboard after quiz.</p>
+    <button onclick="goHome()">🏠 Back to Home</button>
+  </div>
+
+  <!-- About -->
+  <div id="about" style="display:none;">
+    <h2>ℹ️ About Us</h2>
+    <p><strong>Proverb Quiz </strong> – Interactive quiz game for all ages.</p>
+    <h2>🎓 Our Team</h2>
+    <ul style="text-align: center; list-style: none; padding: 0;">
+  <li><strong>Nurul Athirah</strong></li>
+  <li><strong>Raja Nur Afieda</strong></li>
+  <li><strong>Siti Rahimah</strong></li>
+  <li><strong>Puteri Noor Tassnim</strong></li>
+</ul>
+
+    <h2>📚 Project Goal</h2>
+    <p>To create an engaging and accessible web-based quiz game that helps users — especially kids, elderly, and general learners — understand and remember English proverbs using emoji clues, interactive feedback, and gamification features like superpowers, animations, and leaderboards.</p>
+    <h2>📌 Course Info</h2>
+    <p><strong>Subject:</strong> ITT588 – Front End Technology <br>
+       <strong>Lecturer:</strong> MISS NAJWA RASHID<br>
+       <strong>Class:</strong> M3CS2514A & M3CS2514B</p>
+    <a href="index.html"><button>🏠  Back to Home</button></a>
+  </div>
+</div>
+
+<!-- Audio -->
+<audio id="correct-sound" src="correct.mp3" preload="auto"></audio>
+<audio id="wrong-sound" src="wrong.mp3" preload="auto"></audio>
+<audio id="tick-sound" src="tick.mp3" preload="auto"></audio>
+<audio id="confetti-sound" src="confetti.mp3" preload="auto"></audio>
+
+<script src="script.js"></script>
+<script>
+  document.getElementById("theme").addEventListener("change", (e) => {
+    document.body.className = "theme-" + e.target.value;
+  });
+
+  function showUserGuide() {
+    hideAll(); document.getElementById("guide").style.display = "block";
+  }
+
+  function showAboutUs() {
+    hideAll(); document.getElementById("about").style.display = "block";
+  }
+
+  function showCertificate() {
+    const name = document.getElementById("playerNameInput").value.trim() || "Player";
+    const scoreText = document.getElementById("result-score").textContent || "Score: 0";
+    const score = scoreText.replace(/\D/g, "") || "0";
+
+    localStorage.setItem("lastPlayerName", name);
+    localStorage.setItem("lastPlayerScore", score);
+
+    window.location.href = "certificate.html";
+  }
+
+  function showLeaderboard() {
+    hideAll();
+    document.getElementById("leaderboard").style.display = "block";
+    const data = JSON.parse(localStorage.getItem("leaderboard")) || [];
+    const table = document.getElementById("leaderboard-table");
+    table.innerHTML = "<tr><th>Name</th><th>Score</th></tr>";
+    data.forEach(entry => {
+      const row = document.createElement("tr");
+      row.innerHTML = `<td>${entry.name}</td><td>${entry.score}</td>`;
+      table.appendChild(row);
+    });
+  }
+
+  function showResult() {
+    hideAll();
+    document.getElementById("result").style.display = "block";
+    document.querySelectorAll("#result button").forEach(btn => btn.style.display = "inline-block");
+    const playerName = document.getElementById("playerNameInput").value.trim() || "Player";
+    const scoreText = document.getElementById("result-score").textContent || "Score: 0";
+    const score = parseInt(scoreText.replace(/\D/g, ""), 10) || 0;
+    updateLeaderboard(playerName, score);
+  }
+
+  function goHome() {
+    hideAll();
+    document.getElementById("setup-section").style.display = "flex";
+    document.getElementById("playerNameInput").value = "";
+    document.getElementById("avatarSelect").selectedIndex = 0;
+    document.getElementById("userMode").selectedIndex = 0;
+    document.getElementById("theme").selectedIndex = 0;
+  }
+
+  function hideAll() {
+    const sections = ["setup-section", "game-section", "result", "leaderboard", "guide", "about"];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+  }
+
+  function clearLeaderboard() {
+    localStorage.removeItem("leaderboard");
+    showLeaderboard();
+  }
+</script>
+</body>
+</html>
